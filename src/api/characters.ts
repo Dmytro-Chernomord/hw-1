@@ -8,8 +8,12 @@ export type Character = {
 
 const CHARACTERS_URL = 'https://rickandmortyapi.com/api/character'
 
-export async function fetchCharacters(signal: AbortSignal): Promise<Character[]> {
-  const response = await fetch(CHARACTERS_URL, { signal })
+export async function fetchCharacters(signal: AbortSignal, name = ''): Promise<Character[]> {
+  const url = name ? `${CHARACTERS_URL}?${new URLSearchParams({ name })}` : CHARACTERS_URL
+  const response = await fetch(url, { signal })
+
+  // The API answers 404 when no character matches the name filter.
+  if (name && response.status === 404) return []
 
   // fetch resolves on HTTP errors such as 404, so check the status explicitly.
   if (!response.ok) {

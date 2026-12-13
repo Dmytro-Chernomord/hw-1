@@ -5,6 +5,32 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rick and Morty Characters</title>
+    <!-- Inline, so the theme applies before the first paint. -->
+    <script>
+      ;(() => {
+        let theme = null
+        try {
+          theme = localStorage.getItem('theme')
+        } catch {
+          // Storage is blocked: fall back to the system theme.
+        }
+        const isDark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', isDark)
+      })()
+    </script>
+    <style>
+      /* Tailwind gray-50 and gray-950 */
+      html {
+        color-scheme: light;
+        background-color: oklch(98.5% 0.002 247.839);
+      }
+      html.dark {
+        color-scheme: dark;
+        background-color: oklch(13% 0.028 261.692);
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

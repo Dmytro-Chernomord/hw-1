@@ -3,6 +3,13 @@ export type Character = {
   name: string
   status: 'Alive' | 'Dead' | 'unknown'
   species: string
+  /** Empty for many characters. */
+  type: string
+  gender: 'Female' | 'Male' | 'Genderless' | 'unknown'
+  origin: { name: string }
+  location: { name: string }
+  /** Episode URLs. */
+  episode: string[]
   image: string
 }
 

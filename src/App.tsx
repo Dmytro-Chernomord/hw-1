@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchCharacters, type Character } from './api/characters.ts'
 import { CharacterCard } from './components/CharacterCard.tsx'
+import { CharacterModal } from './components/CharacterModal.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
 
 const SEARCH_DELAY_MS = 400
@@ -13,6 +14,7 @@ type State =
 export default function App() {
   const [state, setState] = useState<State>({ status: 'loading' })
   const [query, setQuery] = useState('')
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null)
   const name = query.trim()
 
   useEffect(() => {
@@ -94,11 +96,22 @@ export default function App() {
         {state.status === 'success' && state.characters.length > 0 && (
           <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {state.characters.map((character) => (
-              <CharacterCard key={character.id} character={character} />
+              <CharacterCard
+                key={character.id}
+                character={character}
+                onSelect={setSelectedCharacter}
+              />
             ))}
           </ul>
         )}
       </main>
+
+      {selectedCharacter && (
+        <CharacterModal
+          character={selectedCharacter}
+          onClose={() => setSelectedCharacter(null)}
+        />
+      )}
     </div>
   )
 }

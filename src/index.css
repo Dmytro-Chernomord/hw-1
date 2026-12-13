@@ -2,3 +2,11 @@
 
 /* dark:* follows the class set in index.html and ThemeToggle, not the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* The gutter keeps the layout still when an open dialog hides the scrollbar. */
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
